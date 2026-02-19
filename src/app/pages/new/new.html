@@ -1,0 +1,35 @@
+<h2>Nueva serie</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()" style="display: grid; gap: 10px; max-width: 360px;">
+  <label>
+    Título
+    <input type="text" formControlName="titulo" />
+  </label>
+  <small *ngIf="form.get('titulo')?.touched && form.get('titulo')?.invalid">
+    Obligatorio y mínimo 3 caracteres.
+  </small>
+
+  <label>
+    Director/a
+    <input type="text" formControlName="directora" />
+  </label>
+  <small *ngIf="form.get('directora')?.touched && form.get('directora')?.invalid">
+    Obligatorio.
+  </small>
+
+  <label>
+    Puntuación (0-10)
+    <input type="number" formControlName="puntuacion" />
+  </label>
+  <small *ngIf="form.get('puntuacion')?.touched && form.get('puntuacion')?.invalid">
+    Debe estar entre 0 y 10.
+  </small>
+
+  <button type="submit" [disabled]="form.invalid || sending">
+    {{ sending ? 'Enviando...' : 'Crear' }}
+  </button>
+</form>
+
+<p *ngIf="message" style="margin-top: 12px;">
+  {{ message }}
+</p>

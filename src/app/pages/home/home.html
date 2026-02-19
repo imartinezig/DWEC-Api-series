@@ -1,0 +1,22 @@
+<h2>Listado de series</h2>
+
+<p *ngIf="loading">Cargando...</p>
+<p *ngIf="error">{{ error }}</p>
+
+<table *ngIf="!loading && series.length" border="1" cellpadding="8">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Directora</th>
+      <th>Puntuación</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let s of series">
+        <td>{{ s.titulo }}</td>
+        <td>{{ s.directora }}</td>
+        <td>{{ s.puntuacion }}</td>
+    </tr>
+  </tbody>
+</table>
